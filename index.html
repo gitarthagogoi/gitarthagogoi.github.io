@@ -9,7 +9,7 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="Gitartha Gogoi | Embedded Firmware &amp; Hardware Engineer">
   <meta property="og:description" content="Firmware and hardware for real-time embedded control systems on STM32 and ESP32.">
-  <meta property="og:image" content="photo.jpg">
+  <meta property="og:image" content="https://gitarthagogoi.github.io/photo.jpg">
   <meta name="color-scheme" content="light">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231f6f54'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='16' font-weight='700' text-anchor='middle' fill='white'%3EGG%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="style.css">
@@ -85,15 +85,9 @@
         <article class="item">
           <header>
             <h3>Embedded Firmware and Hardware Design Engineer</h3>
-            <p class="org">4Climate · Vertical farming technology · Ahmedabad</p>
+            <p class="org">4Climate · Ahmedabad</p>
             <p class="when">Jan 2026 – Present</p>
           </header>
-          <p>
-            Firmware development and hardware design for embedded control systems used in
-            smart farming. The work covers hardware–firmware integration, sensor and
-            actuator interfacing, controller-to-controller communication and real-time control.
-            Product details are confidential.
-          </p>
           <p class="tech">C · STM32 (ARM Cortex-M) · ESP32 / ESP-IDF · FreeRTOS · UART, I²C, SPI, CAN · closed-loop control · embedded security</p>
         </article>
 
@@ -160,9 +154,43 @@
     <section id="projects" aria-labelledby="proj-h">
       <h2 id="proj-h">Projects</h2>
       <div class="body">
-        <p class="note">
-          
-        </p>
+        <article class="item">
+          <header>
+            <h3>CAN Bus Embedded Guide</h3>
+            <p class="org">Personal · In progress</p>
+          </header>
+          <p>
+            A CAN bus that does not work usually looks like a firmware bug and is often not
+            one. This is my written-up debugging order for CAN on STM32 and ESP32: physical
+            layer first, then bit timing, then mode, filters and interrupts.
+          </p>
+          <p>
+            It includes a case study from a bus that ran fine in loopback but never got an ACK
+            in normal mode. After a long pass through bit timing and filter settings, the cause
+            turned out to be the transceiver's RS (slope control) pin, which was wired so the
+            part never entered high-speed mode.
+          </p>
+          <p>
+            Published so far: CAN basics, bit timing and sample point, and the error checklist.
+            STM32 and ESP32 (TWAI) example code is still to come.
+          </p>
+          <p class="tech">STM32 HAL (bxCAN) · ESP32 TWAI · MCP2551 · SN65HVD230</p>
+          <p><a href="https://github.com/gitarthagogoi/CAN-BUS-Embedded-Guide" rel="noopener">Repository</a></p>
+        </article>
+
+        <article class="item">
+          <header>
+            <h3>Smart Energy Meter</h3>
+            <p class="org">Academic (BTech) · Completed 2023</p>
+          </header>
+          <p>
+            An energy monitor built on a PZEM sensing module with ESP32 nodes. Readings are
+            oversampled and smoothed with a moving-average filter to cut measurement noise, and
+            nodes report over LoRa or GSM so the system does not depend on local Wi-Fi.
+            Presented at ICIMSTAS 2023 as "Smart Energy Meter for Accurate Real-Time Monitoring".
+          </p>
+          <p class="tech">ESP32 · PZEM · LoRa · GSM</p>
+        </article>
 
         <article class="item">
           <header>
@@ -210,63 +238,6 @@
             <a href="https://doi.org/10.1007/s41870-025-02663-1" rel="noopener">Paper (Int. J. Information Technology, Springer)</a> ·
             <a href="https://github.com/gitarthagogoi/Active-IRS-Aided-Wireless-Communication-System" rel="noopener">Repository</a>
           </p>
-        </article>
-
-        <article class="item">
-          <header>
-            <h3>Hybrid IRS Simulation Framework</h3>
-            <p class="org">Academic research (MTech) · Work in progress</p>
-          </header>
-          <p>
-            An early-stage modular MATLAB testbed for hybrid (active plus passive) IRS in
-            MU-MISO systems: channel modelling for the three links, a hybrid element structure
-            with gain and phase, a total power model covering base station and IRS hardware,
-            and spectral and energy efficiency evaluation.
-          </p>
-          <p>
-            The core pipeline runs. The joint optimisation of the base-station precoder and the
-            hybrid IRS matrix, and the documentation, are not finished.
-          </p>
-          <p class="tech">MATLAB</p>
-          <p><a href="https://github.com/gitarthagogoi/Joint-Beamforming-and-Optimization-for-Hybrid-IRS-assisted-Wireless-Communication-System" rel="noopener">Repository</a></p>
-        </article>
-
-        <article class="item">
-          <header>
-            <h3>CAN Bus Embedded Guide</h3>
-            <p class="org">Personal · In progress</p>
-          </header>
-          <p>
-            A CAN bus that does not work usually looks like a firmware bug and is often not
-            one. This is my written-up debugging order for CAN on STM32 and ESP32: physical
-            layer first, then bit timing, then mode, filters and interrupts.
-          </p>
-          <p>
-            It includes a case study from a bus that ran fine in loopback but never got an ACK
-            in normal mode. After a long pass through bit timing and filter settings, the cause
-            turned out to be the transceiver's RS (slope control) pin, which was wired so the
-            part never entered high-speed mode.
-          </p>
-          <p>
-            Published so far: CAN basics, bit timing and sample point, and the error checklist.
-            STM32 and ESP32 (TWAI) example code is still to come.
-          </p>
-          <p class="tech">STM32 HAL (bxCAN) · ESP32 TWAI · MCP2551 · SN65HVD230</p>
-          <p><a href="https://github.com/gitarthagogoi/CAN-BUS-Embedded-Guide" rel="noopener">Repository</a></p>
-        </article>
-
-        <article class="item">
-          <header>
-            <h3>Smart Energy Meter</h3>
-            <p class="org">Academic (BTech) · Completed 2023</p>
-          </header>
-          <p>
-            An energy monitor built on a PZEM sensing module with ESP32 nodes. Readings are
-            oversampled and smoothed with a moving-average filter to cut measurement noise, and
-            nodes report over LoRa or GSM so the system does not depend on local Wi-Fi.
-            Presented at ICIMSTAS 2023 as "Smart Energy Meter for Accurate Real-Time Monitoring".
-          </p>
-          <p class="tech">ESP32 · PZEM · LoRa · GSM</p>
         </article>
 
       </div>
